@@ -1,0 +1,3 @@
+Windows x64 shared build: 6.1.1-full_build-www.gyan.dev
+Release tag: 6.1.1; publisher: Gyan Doshi; license: GPL v3.
+See README.txt for the upstream source revision and publisher configuration.

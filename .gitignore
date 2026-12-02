@@ -1,0 +1,19 @@
+# Local builds
+/build/
+/build-*/
+/cmake-build-*/
+/out/
+/.vs/
+
+# Portable application data
+/settings.json
+/settings.json.tmp
+/profiles/
+/temp/
+/*.bmdplaylist
+
+# Release binaries and locally installed FFmpeg
+/bmd-output.exe
+/bmd-output-cli.exe
+/app/
+/ffmpeg/*.dll

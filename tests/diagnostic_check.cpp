@@ -1,0 +1,10 @@
+#include "diagnostic.hpp"
+#include "item_options.hpp"
+#include <nlohmann/json.hpp>
+#include <fstream>
+#include <iostream>
+using J=nlohmann::json;
+int main(int argc,char** argv){try{if(argc!=3)throw std::runtime_error("request.json result.json");J q;std::ifstream(argv[1])>>q;auto v=q.at("spec");bmd::MediaSpec s;s.width=v.value("width",160);s.height=v.value("height",120);s.duration=v.value("duration",1LL);s.timescale=v.value("timescale",25LL);s.scan=v.value("scan","p")=="tff"?bmd::Scan::TFF:v.value("scan","p")=="bff"?bmd::Scan::BFF:bmd::Scan::Progressive;s.sar_num=v.value("sar_num",1);s.sar_den=v.value("sar_den",1);s.resize=v.value("resize","none");s.fit=v.value("fit","letterbox");s.deinterlace=v.value("deinterlace","off");s.input_scan=v.value("input_scan","auto");s.interlace_filter=static_cast<bmd::InterlaceFilter>(v.value("interlace",0));s.start=v.value("start",0.0);s.end=v.value("end",0.0);s.crop_left=v.value("left",0);s.crop_top=v.value("top",0);s.crop_right=v.value("right",0);s.crop_bottom=v.value("bottom",0);s.logo_file=v.value("logo","");s.logo_x=v.value("x",0);s.logo_y=v.value("y",0);if(s.width<=720&&s.height<=576){s.subtitle_sar_num=s.sar_num;s.subtitle_sar_den=s.sar_den;}s.clip_start=s.start;if(q.contains("item"))bmd::apply_item_options(s,q.at("item").dump());bmd::DiagnosticSession session(q.at("file"),s);J results=J::array();
+ for(auto& r:q.at("requests")){bmd::DiagnosticRequest request;request.stage=r.value("stage","output");request.time=r.value("time",0.0);request.frame=r.value("frame",-1LL);request.bob=r.value("bob",false);auto image=session.render(request);auto meta=J::parse(image.metadata);meta["width"]=image.width;meta["height"]=image.height;for(auto key:{"raw","bgra"})if(r.contains(key)){auto& bytes=std::string(key)=="raw"?image.raster:image.bgra;std::ofstream f(r[key].get<std::string>(),std::ios::binary);f.write(reinterpret_cast<char*>(bytes.data()),bytes.size());}results.push_back(meta);}
+ std::ofstream(argv[2])<<results.dump(2);return 0;
+}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

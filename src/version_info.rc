@@ -1,0 +1,47 @@
+#include <windows.h>
+#include "bmd_version.h"
+
+#pragma code_page(65001)
+
+#ifdef BMD_ENGINE_RESOURCE
+#define BMD_FILE_DESCRIPTION "BMD Output Playback Engine"
+#define BMD_INTERNAL_NAME "bmd-output-engine"
+#define BMD_ORIGINAL_FILENAME "bmd-output-engine.dll"
+#define BMD_FILE_TYPE VFT_DLL
+#else
+#define BMD_FILE_DESCRIPTION "BMD Output"
+#define BMD_INTERNAL_NAME "bmd-output"
+#define BMD_ORIGINAL_FILENAME "bmd-output.exe"
+#define BMD_FILE_TYPE VFT_APP
+#endif
+
+LANGUAGE LANG_ENGLISH, SUBLANG_DEFAULT
+
+1 VERSIONINFO
+ FILEVERSION BMD_VERSION_NUMBERS
+ PRODUCTVERSION BMD_VERSION_NUMBERS
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE BMD_FILE_TYPE
+ FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", BMD_PUBLISHER
+            VALUE "FileDescription", BMD_FILE_DESCRIPTION
+            VALUE "FileVersion", BMD_FILE_VERSION
+            VALUE "InternalName", BMD_INTERNAL_NAME
+            VALUE "LegalCopyright", BMD_COPYRIGHT
+            VALUE "OriginalFilename", BMD_ORIGINAL_FILENAME
+            VALUE "ProductName", "BMD Output"
+            VALUE "ProductVersion", BMD_PRODUCT_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

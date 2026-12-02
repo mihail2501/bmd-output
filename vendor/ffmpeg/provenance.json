@@ -1,0 +1,39 @@
+{
+  "asset": {
+    "url": "https://api.github.com/repos/GyanD/codexffmpeg/releases/assets/143137220",
+    "id": 143137220,
+    "node_id": "RA_kwDOEkl0184IiBnE",
+    "name": "ffmpeg-6.1.1-full_build-shared.zip",
+    "label": null,
+    "uploader": {
+      "login": "GyanD",
+      "id": 621057,
+      "node_id": "MDQ6VXNlcjYyMTA1Nw==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/621057?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/GyanD",
+      "html_url": "https://github.com/GyanD",
+      "followers_url": "https://api.github.com/users/GyanD/followers",
+      "following_url": "https://api.github.com/users/GyanD/following{/other_user}",
+      "gists_url": "https://api.github.com/users/GyanD/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/GyanD/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/GyanD/subscriptions",
+      "organizations_url": "https://api.github.com/users/GyanD/orgs",
+      "repos_url": "https://api.github.com/users/GyanD/repos",
+      "events_url": "https://api.github.com/users/GyanD/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/GyanD/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "content_type": "application/x-zip-compressed",
+    "state": "uploaded",
+    "size": 61137843,
+    "digest": null,
+    "download_count": 9437,
+    "created_at": "2023-12-31T10:02:33Z",
+    "updated_at": "2023-12-31T10:03:10Z",
+    "browser_download_url": "https://github.com/GyanD/codexffmpeg/releases/download/6.1.1/ffmpeg-6.1.1-full_build-shared.zip"
+  },
+  "sha256": "50032b867c3ce74d682d2e9321e9d2a4b8bed37a09cba41b3980015658ffd498"
+}
